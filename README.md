@@ -1,0 +1,63 @@
+# Slim Android emulator
+
+One script that creates **Slim_Play**, a lightweight Android emulator for testing
+apps on a Mac: Pixel 5, Android 16 (API 36) with Google Play, no cameras and no
+audio, with a 1.5 GB / 2-core profile. It is the standard Google Android
+emulator with a light configuration, so there is nothing to install beyond the
+Android SDK.
+
+Made for the Vibe Coding course.
+
+## Requirements
+
+- macOS, Apple Silicon or Intel (the script picks the right system image).
+- Android Studio with **Android SDK Command-line Tools (latest)** installed:
+  Android Studio → More Actions → SDK Manager → SDK Tools.
+- A few GB of free disk space for the Android 36 system image.
+
+## Create the emulator
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/9evxxx/slim-android-emulator/main/create-slim-emulator.sh -o create-slim-emulator.sh
+bash create-slim-emulator.sh
+```
+
+The script accepts the SDK licences, downloads Android 36 with Google Play,
+creates the `Slim_Play` AVD and tunes its config. Running it again is safe: it
+stops if Slim_Play is already set up, and finishes the tuning if an earlier run
+was interrupted.
+
+## Start it
+
+```bash
+~/Library/Android/sdk/emulator/emulator -avd Slim_Play -memory 4096 -cores 4 -no-snapshot -no-boot-anim
+```
+
+The flags give the running emulator 4 GB and 4 cores, and skip snapshots and
+the boot animation. Check that it is up with `adb devices`.
+
+## With Claude Code
+
+Add this rule to your `CLAUDE.md`, so Claude uses this emulator instead of
+creating heavier ones:
+
+> For Android, use only the Slim_Play emulator. Start it with
+> `~/Library/Android/sdk/emulator/emulator -avd Slim_Play -memory 4096 -cores 4 -no-snapshot -no-boot-anim`
+> and don't create new emulators.
+
+## What the script sets
+
+| Setting | Value |
+|---|---|
+| Device | Pixel 5 (`pixel_5`) |
+| System image | `system-images;android-36;google_apis_playstore;<arm64-v8a or x86_64>` |
+| RAM / CPU cores in the profile | 1536 MB / 2 |
+| Data partition | 6 GB |
+| Cameras, audio in and out | off |
+| GPU | host |
+| Hardware keyboard | on |
+| Google Play in the emulator settings | on |
+
+## License
+
+MIT, see [LICENSE](LICENSE).
