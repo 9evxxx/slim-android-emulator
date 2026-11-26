@@ -11,8 +11,12 @@ Made for the Vibe Coding course.
 ## Requirements
 
 - macOS, Apple Silicon or Intel (the script picks the right system image).
-- Android Studio with **Android SDK Command-line Tools (latest)** installed:
-  Android Studio → More Actions → SDK Manager → SDK Tools.
+- Java 17, for example Zulu: `brew install --cask zulu@17`.
+- **Android SDK Command-line Tools (latest)** in `~/Library/Android/sdk/cmdline-tools/latest`.
+  You don't need Android Studio for them: download the
+  [command-line tools for Mac](https://developer.android.com/studio#command-line-tools-only),
+  unzip the archive and run
+  `cmdline-tools/bin/sdkmanager --sdk_root=$HOME/Library/Android/sdk "cmdline-tools;latest"`.
 - A few GB of free disk space for the Android 36 system image.
 
 ## Create the emulator

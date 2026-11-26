@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Creates "Slim_Play", the lightweight Android emulator used in the course:
 # Pixel 5, Android 16 (API 36) with Google Play, no cameras, no audio.
-# macOS only. Needs Android Studio with "Android SDK Command-line Tools" installed.
+# macOS only. Needs Java 17+ and the Android SDK Command-line Tools
+# in ~/Library/Android/sdk/cmdline-tools/latest (or under $ANDROID_HOME).
 set -euo pipefail
 
 AVD_NAME="Slim_Play"
@@ -23,13 +24,19 @@ fi
 
 # An earlier run may have created the AVD and stopped before the tuning below.
 if [ ! -d "$AVD_HOME/$AVD_NAME.avd" ]; then
-  # sdkmanager needs Java 17+; fall back to the JDK bundled with Android Studio.
-  [ -x "${JAVA_HOME:-}/bin/java" ] || export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+  # sdkmanager needs Java 17+; without JAVA_HOME, take the one macOS knows about (e.g. Zulu 17).
+  [ -x "${JAVA_HOME:-}/bin/java" ] || JAVA_HOME="$(/usr/libexec/java_home -v 17+ 2>/dev/null || true)"
+  export JAVA_HOME
+  if [ ! -x "${JAVA_HOME:-}/bin/java" ]; then
+    echo "Не знайдено Java 17. Встановіть її командою brew install --cask zulu@17 і запустіть скрипт ще раз."
+    exit 1
+  fi
 
   BIN="$SDK/cmdline-tools/latest/bin"
   if [ ! -x "$BIN/sdkmanager" ]; then
-    echo "Не знайдено Android SDK Command-line Tools у $SDK."
-    echo "Встановіть їх: Android Studio → More Actions → SDK Manager → SDK Tools → Android SDK Command-line Tools (latest)."
+    echo "Не знайдено Android SDK Command-line Tools у $SDK/cmdline-tools/latest."
+    echo "Завантажте їх: https://developer.android.com/studio#command-line-tools-only"
+    echo "Розпакуйте архів, виконайте cmdline-tools/bin/sdkmanager --sdk_root=$SDK \"cmdline-tools;latest\" і запустіть скрипт ще раз."
     exit 1
   fi
 
