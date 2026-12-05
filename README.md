@@ -8,6 +8,12 @@ Android SDK.
 
 Made for the Vibe Coding course.
 
+The idea comes from [avdslim](https://github.com/kdbhalala/avdslim) by kdbhalala
+(MIT). Its `tune-avd` command writes the same RAM and GPU settings this script
+uses: 1536 MB and the host GPU. avdslim also slims Android itself after it boots
+(`avdslim start`); this script doesn't, so try avdslim if the emulator still
+feels heavy.
+
 ## Requirements
 
 - macOS, Apple Silicon or Intel (the script picks the right system image).
