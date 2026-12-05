@@ -10,9 +10,10 @@ Made for the Vibe Coding course.
 
 The idea comes from [avdslim](https://github.com/kdbhalala/avdslim) by kdbhalala
 (MIT). Its `tune-avd` command writes the same RAM and GPU settings this script
-uses: 1536 MB and the host GPU. avdslim also slims Android itself after it boots
-(`avdslim start`); this script doesn't, so try avdslim if the emulator still
-feels heavy.
+uses: 1536 MB and the host GPU. avdslim goes further: `avdslim start` also slims
+Android after it boots. Its README recommends Google APIs images over Google Play
+ones like Slim_Play's, because Play images lock out `adb root` and run Play Store
+updaters in the background.
 
 ## Requirements
 
