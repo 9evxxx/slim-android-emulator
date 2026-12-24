@@ -41,11 +41,17 @@ was interrupted.
 ## Start it
 
 ```bash
-~/Library/Android/sdk/emulator/emulator -avd Slim_Play -memory 4096 -cores 4 -no-snapshot -no-boot-anim
+~/Library/Android/sdk/emulator/emulator -avd Slim_Play -memory 4096 -cores 2 -no-snapshot -no-boot-anim
 ```
 
-The flags give the running emulator 4 GB and 4 cores, and skip snapshots and
+The flags give the running emulator 4 GB and 2 cores, and skip snapshots and
 the boot animation. Check that it is up with `adb devices`.
+
+On a Mac with 8 GB of memory, use `-memory 2048`: the emulator then takes about
+4.9 GB of the Mac's memory instead of 6.8 GB, and scrolling is a little less smooth.
+Two cores halve the CPU peak at startup compared with four (212% against 373%
+of one core), and scrolling stays as smooth. Measured on an M4 Mac with 32 GB
+and emulator 37.3.10.
 
 ## With Claude Code
 
@@ -53,7 +59,7 @@ Add this rule to your `CLAUDE.md`, so Claude uses this emulator instead of
 creating heavier ones:
 
 > For Android, use only the Slim_Play emulator. Start it with
-> `~/Library/Android/sdk/emulator/emulator -avd Slim_Play -memory 4096 -cores 4 -no-snapshot -no-boot-anim`
+> `~/Library/Android/sdk/emulator/emulator -avd Slim_Play -memory 4096 -cores 2 -no-snapshot -no-boot-anim`
 > and don't create new emulators.
 
 ## What the script sets

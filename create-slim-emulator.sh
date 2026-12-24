@@ -11,7 +11,7 @@ SDK="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
 AVD_HOME="${ANDROID_AVD_HOME:-$HOME/.android/avd}"
 ABI=$([ "$(uname -m)" = "arm64" ] && echo arm64-v8a || echo x86_64)
 IMAGE="system-images;android-$API;google_apis_playstore;$ABI"
-START="emulator -avd $AVD_NAME -memory 4096 -cores 4 -no-snapshot -no-boot-anim"
+START="emulator -avd $AVD_NAME -memory 4096 -cores 2 -no-snapshot -no-boot-anim"
 
 CONFIG="$AVD_HOME/$AVD_NAME.avd/config.ini"
 
