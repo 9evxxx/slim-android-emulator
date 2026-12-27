@@ -41,17 +41,27 @@ was interrupted.
 ## Start it
 
 ```bash
-~/Library/Android/sdk/emulator/emulator -avd Slim_Play -memory 4096 -cores 2 -no-snapshot -no-boot-anim
+~/Library/Android/sdk/emulator/emulator -avd Slim_Play -memory 2560 -cores 2 -no-snapshot -no-boot-anim
 ```
 
-The flags give the running emulator 4 GB and 2 cores, and skip snapshots and
+The flags give the running emulator 2.5 GB and 2 cores, and skip snapshots and
 the boot animation. Check that it is up with `adb devices`.
 
-On a Mac with 8 GB of memory, use `-memory 2048`: the emulator then takes about
-4.9 GB of the Mac's memory instead of 6.8 GB, and scrolling is a little less smooth.
-Two cores halve the CPU peak at startup compared with four (212% against 373%
-of one core), and scrolling stays as smooth. Measured on an M4 Mac with 32 GB
-and emulator 37.3.10.
+On a Mac with 8 GB of memory, replace `-memory 2560` with `-memory 2048 -lowram`.
+Without `-lowram` the emulator raises 2 GB to 2.5 GB. Android then has little
+memory to spare and may close your app while it is in the background.
+
+Memory that the emulator takes on an M4 Mac with 32 GB (emulator 37.3.10, an Expo
+app as a debug build with Metro):
+
+| Flags | Idle | Peak with the app | App still open after a return from other apps |
+|---|---|---|---|
+| `-memory 4096` | 8.0 GB | 9.4 GB | 3 of 3 |
+| `-memory 2560` | 5.8 GB | 7.0 GB | 6 of 6 |
+| `-memory 2048 -lowram` | 4.8 GB | 5.7 GB | 11 of 12 |
+
+Two cores halve the CPU peak at startup compared with four, and scrolling stays
+as smooth.
 
 ## With Claude Code
 
@@ -59,7 +69,7 @@ Add this rule to your `CLAUDE.md`, so Claude uses this emulator instead of
 creating heavier ones:
 
 > For Android, use only the Slim_Play emulator. Start it with
-> `~/Library/Android/sdk/emulator/emulator -avd Slim_Play -memory 4096 -cores 2 -no-snapshot -no-boot-anim`
+> `~/Library/Android/sdk/emulator/emulator -avd Slim_Play -memory 2560 -cores 2 -no-snapshot -no-boot-anim`
 > and don't create new emulators.
 
 ## What the script sets
